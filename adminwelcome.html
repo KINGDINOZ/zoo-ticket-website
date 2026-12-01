@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Welcome to Zoo Safari</title>
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Quicksand:wght@400;600;700&family=Caveat+Brush&display=swap" rel="stylesheet">
+<style>
+    body {
+        font-family: 'Quicksand', sans-serif;
+        background: linear-gradient(180deg, #87ceeb 0%, #98d8c8 50%, #6ba83e 100%);
+        padding: 0;
+        margin: 0;
+        min-height: 100vh;
+        position: relative;
+        overflow-x: hidden;
+    }
+    
+    /* Animated background elements */
+    .bg-decoration {
+        position: fixed;
+        opacity: 0.1;
+        pointer-events: none;
+        z-index: 0;
+    }
+    
+    .tree1 {
+        bottom: 0;
+        left: -50px;
+        font-size: 200px;
+        animation: sway 4s ease-in-out infinite;
+    }
+    
+    .tree2 {
+        bottom: 0;
+        right: -50px;
+        font-size: 180px;
+        animation: sway 3s ease-in-out infinite reverse;
+    }
+    
+    .animal-float {
+        position: fixed;
+        font-size: 60px;
+        animation: floatAround 20s infinite ease-in-out;
+        opacity: 0.2;
+    }
+    
+    .animal1 { top: 20%; left: -100px; animation-delay: 0s; }
+    .animal2 { top: 60%; right: -100px; animation-delay: 5s; }
+    .animal3 { top: 40%; left: -100px; animation-delay: 10s; }
+    
+    @keyframes floatAround {
+        0% { transform: translateX(0) translateY(0); }
+        50% { transform: translateX(calc(100vw + 200px)) translateY(-50px); }
+        100% { transform: translateX(calc(100vw + 200px)) translateY(0); }
+    }
+    
+    @keyframes sway {
+        0%, 100% { transform: rotate(0deg); }
+        50% { transform: rotate(3deg); }
+    }
+    
+    .welcome-container {
+        max-width: 1000px;
+        margin: 40px auto;
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 30px;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        padding: 50px;
+        position: relative;
+        z-index: 1;
+        border: 5px solid #ff6b35;
+        animation: slideIn 0.8s ease-out;
+    }
+    
+    @keyframes slideIn {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    
+    .welcome-header {
+        text-align: center;
+        margin-bottom: 50px;
+        position: relative;
+    }
+    
+    .welcome-header::before {
+        content: '🌴🦒🌴';
+        position: absolute;
+        top: -40px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 40px;
+        animation: bounce 2s ease-in-out infinite;
+    }
+    
+    @keyframes bounce {
+        0%, 100% { transform: translateX(-50%) translateY(0); }
+        50% { transform: translateX(-50%) translateY(-10px); }
+    }
+    
+    .welcome-header h1 {
+        font-family: 'Fredoka One', cursive;
+        color: #2d5016;
+        font-size: 48px;
+        margin-bottom: 15px;
+        font-weight: 400;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        animation: textGlow 3s ease-in-out infinite;
+    }
+    
+    @keyframes textGlow {
+        0%, 100% { text-shadow: 2px 2px 4px rgba(0,0,0,0.1); }
+        50% { text-shadow: 2px 2px 8px rgba(255, 107, 53, 0.4); }
+    }
+    
+    .welcome-header p {
+        color: #4a7c2c;
+        font-size: 18px;
+        font-weight: 600;
+    }
+    
+    .feature-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 25px;
+        margin-top: 40px;
+    }
+    
+    .feature-card {
+        background: linear-gradient(135deg, #fff 0%, #f0f8ff 100%);
+        border-radius: 20px;
+        padding: 30px 20px;
+        text-align: center;
+        transition: all 0.4s ease;
+        border: 3px solid transparent;
+        position: relative;
+        overflow: hidden;
+        cursor: pointer;
+    }
+    
+    .feature-card::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(circle, rgba(255,107,53,0.1) 0%, transparent 70%);
+        opacity: 0;
+        transition: opacity 0.4s ease;
+    }
+    
+    .feature-card:hover::before {
+        opacity: 1;
+    }
+    
+    .feature-card:hover {
+        transform: translateY(-10px) scale(1.03);
+        box-shadow: 0 15px 30px rgba(255, 107, 53, 0.3);
+        border-color: #ff6b35;
+    }
+    
+    .feature-icon {
+        font-size: 60px;
+        margin-bottom: 15px;
+        display: inline-block;
+        animation: iconBounce 2s ease-in-out infinite;
+    }
+    
+    @keyframes iconBounce {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.1); }
+    }
+    
+    .feature-card:hover .feature-icon {
+        animation: iconSpin 0.6s ease;
+    }
+    
+    @keyframes iconSpin {
+        0% { transform: rotate(0deg) scale(1); }
+        50% { transform: rotate(180deg) scale(1.2); }
+        100% { transform: rotate(360deg) scale(1); }
+    }
+    
+    .feature-title {
+        font-size: 20px;
+        font-weight: 700;
+        color: #2d5016;
+        margin-bottom: 12px;
+        font-family: 'Caveat Brush', cursive;
+    }
+    
+    .feature-description {
+        font-size: 14px;
+        color: #4a7c2c;
+        line-height: 1.6;
+        font-weight: 500;
+    }
+    
+    .quick-stats {
+        display: flex;
+        justify-content: space-around;
+        margin-top: 50px;
+        padding: 30px;
+        background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+        border-radius: 20px;
+        color: white;
+        box-shadow: 0 8px 25px rgba(255, 107, 53, 0.4);
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .quick-stats::before {
+        content: '🦁🐯🦓🦒🐘';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        font-size: 100px;
+        opacity: 0.1;
+        letter-spacing: 30px;
+    }
+    
+    .stat-item {
+        text-align: center;
+        position: relative;
+        z-index: 1;
+    }
+    
+    .stat-number {
+        font-size: 48px;
+        font-weight: bold;
+        display: block;
+        animation: pulse 2s ease-in-out infinite;
+    }
+    
+    @keyframes pulse {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.1); }
+    }
+    
+    .stat-label {
+        font-size: 15px;
+        opacity: 0.95;
+        margin-top: 8px;
+        font-weight: 600;
+    }
+    
+    .quick-actions {
+        margin-top: 40px;
+        text-align: center;
+    }
+    
+    .quick-actions h3 {
+        font-family: 'Caveat Brush', cursive;
+        color: #2d5016;
+        margin-bottom: 25px;
+        font-size: 32px;
+    }
+    
+    .btn-action {
+        margin: 8px;
+        padding: 15px 30px;
+        font-size: 16px;
+        border-radius: 25px;
+        font-weight: 700;
+        border: 3px solid transparent;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+    
+    .btn-action:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+    }
+    
+    .btn-primary {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-color: #667eea;
+    }
+    
+    .btn-primary:hover {
+        background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+    }
+    
+    .btn-success {
+        background: linear-gradient(135deg, #6ba83e 0%, #4a7c2c 100%);
+        border-color: #6ba83e;
+    }
+    
+    .btn-success:hover {
+        background: linear-gradient(135deg, #4a7c2c 0%, #6ba83e 100%);
+    }
+    
+    .btn-info {
+        background: linear-gradient(135deg, #00bcd4 0%, #0097a7 100%);
+        border-color: #00bcd4;
+    }
+    
+    .btn-info:hover {
+        background: linear-gradient(135deg, #0097a7 0%, #00bcd4 100%);
+    }
+    
+    .btn-warning {
+        background: linear-gradient(135deg, #ffd93d 0%, #ff6b35 100%);
+        border-color: #ffd93d;
+        color: #2d5016;
+    }
+    
+    .btn-warning:hover {
+        background: linear-gradient(135deg, #ff6b35 0%, #ffd93d 100%);
+        color: white;
+    }
+    
+    /* Responsive */
+    @media (max-width: 768px) {
+        .welcome-container {
+            margin: 20px;
+            padding: 30px 20px;
+        }
+        
+        .welcome-header h1 {
+            font-size: 32px;
+        }
+        
+        .feature-grid {
+            grid-template-columns: 1fr;
+        }
+        
+        .quick-stats {
+            flex-direction: column;
+            gap: 20px;
+        }
+    }
+</style>
+</head>
+<body>
+    <!-- Background decorations -->
+    <div class="bg-decoration tree2">🌳</div>
+    <div class="animal-float animal1">🦁</div>
+    <div class="animal-float animal2">🐘</div>
+
+    
+    <div class="welcome-container">
+        <div class="welcome-header">
+            <h1>🦁 Welcome to Zoo Segamat!</h1>
+            <p>Welcome to Admin Management</p>
+        </div>
+        
+        <div class="feature-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🦁</div>
+                <div class="feature-title">Zoo Habitat</div>
+                <div class="feature-description">
+                    Track and manage your zoo visitor
+                </div>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🎫</div>
+                <div class="feature-title">Visitor Center</div>
+                <div class="feature-description">
+                    Welcome guests with smooth ticket booking and management
+                </div>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">🔍</div>
+                <div class="feature-title">Explorer Tools</div>
+                <div class="feature-description">
+                    Navigate through data like a wildlife expert on expedition
+                </div>
+            </div>
+        </div>
+        
+        <div class="quick-stats">
+            <div

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zoo Header</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Quicksand:wght@600&display=swap" rel="stylesheet">
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: 'Quicksand', sans-serif;
+        background: linear-gradient(135deg, #ff6b35 0%, #f7931e 50%, #ffd93d 100%);
+        height: 70px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        overflow: hidden;
+        position: relative;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+    
+    /* Animated clouds */
+    .cloud {
+        position: absolute;
+        background: rgba(255, 255, 255, 0.3);
+        border-radius: 100px;
+        animation: float 20s infinite ease-in-out;
+    }
+    
+    .cloud1 {
+        width: 80px;
+        height: 30px;
+        top: 10px;
+        left: -80px;
+        animation-delay: 0s;
+    }
+    
+    .cloud2 {
+        width: 60px;
+        height: 25px;
+        top: 35px;
+        left: -60px;
+        animation-delay: 5s;
+    }
+    
+    @keyframes float {
+        0% { transform: translateX(0); }
+        100% { transform: translateX(calc(100vw + 100px)); }
+    }
+    
+    /* Birds flying */
+    .birds {
+        position: absolute;
+        top: 15px;
+        right: -100px;
+        font-size: 24px;
+        animation: fly 15s infinite linear;
+        opacity: 0.6;
+    }
+    
+    @keyframes fly {
+        0% { transform: translateX(0); }
+        100% { transform: translateX(calc(-100vw - 100px)); }
+    }
+    
+    .header-container {
+        text-align: center;
+        color: white;
+        width: 100%;
+        position: relative;
+        z-index: 10;
+    }
+    
+    .header-title {
+        font-family: 'Fredoka One', cursive;
+        font-size: 32px;
+        margin: 0;
+        padding: 0;
+        text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+        letter-spacing: 2px;
+        animation: titlePulse 3s ease-in-out infinite;
+    }
+    
+    @keyframes titlePulse {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.02); }
+    }
+    
+    .zoo-emoji {
+        display: inline-block;
+        animation: rotate 4s ease-in-out infinite;
+        margin: 0 10px;
+    }
+    
+    @keyframes rotate {
+        0%, 100% { transform: rotate(0deg); }
+        50% { transform: rotate(15deg); }
+    }
+    
+    .header-subtitle {
+        font-size: 13px;
+        margin: 5px 0 0 0;
+        opacity: 0.95;
+        font-weight: 600;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+    }
+    
+    /* Decorative leaves */
+    .leaf-left, .leaf-right {
+        position: absolute;
+        font-size: 40px;
+        opacity: 0.4;
+        z-index: 5;
+    }
+    
+    .leaf-left {
+        left: 20px;
+        top: 50%;
+        transform: translateY(-50%) rotate(-20deg);
+        animation: sway 3s ease-in-out infinite;
+    }
+    
+    .leaf-right {
+        right: 20px;
+        top: 50%;
+        transform: translateY(-50%) rotate(20deg);
+        animation: sway 3s ease-in-out infinite reverse;
+    }
+    
+    @keyframes sway {
+        0%, 100% { transform: translateY(-50%) rotate(-20deg); }
+        50% { transform: translateY(-50%) rotate(-30deg); }
+    }
+</style>
+</head>
+<body>
+    <div class="cloud cloud1"></div>
+    <div class="cloud cloud2"></div>
+    
+    <div class="header-container">
+        <h1 class="header-title">
+            <span class="zoo-emoji">🦁</span>
+            Zoo Safari Management System
+            <span class="zoo-emoji">🐘</span>
+        </h1>
+        <p class="header-subtitle">🌴 Visitor • Marks • Ticket Booking 🌴</p>
+</body>
+</html>

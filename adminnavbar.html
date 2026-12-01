@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Zoo Navigation</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(180deg, #2d5016 0%, #4a7c2c 50%, #6ba83e 100%);
+            padding: 0;
+            margin: 0;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        /* Jungle leaves background decoration */
+        body::before {
+            content: '';
+            position: fixed;
+            top: -50px;
+            right: -30px;
+            width: 150px;
+            height: 150px;
+            background: rgba(139, 195, 74, 0.15);
+            border-radius: 0 0 0 100%;
+            z-index: 0;
+        }
+        
+        body::after {
+            content: '';
+            position: fixed;
+            bottom: -50px;
+            left: -30px;
+            width: 120px;
+            height: 120px;
+            background: rgba(139, 195, 74, 0.15);
+            border-radius: 0 100% 0 0;
+            z-index: 0;
+        }
+        
+        .navbar-header {
+            padding: 20px 15px;
+            background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+            border-bottom: 4px solid #d4521f;
+            margin-bottom: 15px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            z-index: 1;
+        }
+        
+        .navbar-header::before {
+            content: '🦁🦒🐘🦓🦜';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 80px;
+            opacity: 0.1;
+            letter-spacing: 20px;
+            pointer-events: none;
+        }
+        
+        .navbar-header h3 {
+            margin: 0;
+            color: #fff;
+            font-weight: 700;
+            font-size: 22px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            position: relative;
+            z-index: 2;
+        }
+        
+        .navbar-header h3 i {
+            color: #ffe082;
+            margin-right: 10px;
+            animation: swing 2s ease-in-out infinite;
+        }
+        
+        @keyframes swing {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(10deg); }
+            75% { transform: rotate(-10deg); }
+        }
+        
+        .nav-menu {
+            list-style: none;
+            padding: 10px;
+            margin: 0;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .nav-item {
+            margin-bottom: 5px;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .nav-item:hover {
+            transform: translateX(5px);
+        }
+        
+        .nav-link {
+            display: flex;
+            align-items: center;
+            padding: 14px 18px;
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+            font-size: 15px;
+        }
+        
+        .nav-link:hover {
+            color: #ffe082;
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid #ffe082;
+            text-decoration: none;
+            box-shadow: 0 4px 12px rgba(255, 224, 130, 0.3);
+        }
+        
+        .nav-link i {
+            margin-right: 12px;
+            width: 24px;
+            text-align: center;
+            font-size: 18px;
+            filter: drop-shadow(1px 1px 2px rgba(0,0,0,0.3));
+        }
+        
+        .nav-link .arrow {
+            margin-left: auto;
+            transition: transform 0.3s ease;
+            font-size: 14px;
+        }
+        
+        .nav-link.collapsed .arrow {
+            transform: rotate(-90deg);
+        }
+        
+        .submenu {
+            list-style: none;
+            padding: 0;
+            margin: 8px 0 0 0;
+            background: rgba(0, 0, 0, 0.2);
+            border-left: 3px solid #ffe082;
+            margin-left: 15px;
+            border-radius: 8px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.4s ease;
+        }
+        
+        .submenu.show {
+            max-height: 600px;
+            padding: 8px 0;
+        }
+        
+        .submenu-item {
+            margin: 0;
+        }
+        
+        .submenu-link {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px 12px 30px;
+            color: #e8f5e9;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            border-radius: 6px;
+            margin: 2px 8px;
+        }
+        
+        .submenu-link:hover {
+            color: #ffe082;
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateX(5px);
+            text-decoration: none;
+        }
+        
+        .submenu-link i {
+            margin-right: 10px;
+            width: 18px;
+            text-align: center;
+            font-size: 14px;
+        }
+        
+        .submenu-link.active {
+            color: #ffe082;
+            background: rgba(255, 224, 130, 0.2);
+            font-weight: 600;
+            border-left: 3px solid #ffe082;
+        }
+        
+        .logout-section {
+            margin-top: 30px;
+            padding: 15px 10px 20px 10px;
+            border-top: 2px solid rgba(255, 255, 255, 0.2);
+            position: relative;
+            z-index: 1;
+        }
+        
+        .logout-btn {
+            width: 100%;
+            padding: 14px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+            border: none;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            color: white;
+            font-size: 16px;
+            box-shadow: 0 4px 15px rgba(231, 76, 60, 0.4);
+        }
+        
+        .logout-btn:hover {
+            background: linear-gradient(135deg, #c0392b 0%, #a93226 100%);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(231, 76, 60, 0.6);
+            color: white;
+        }
+        
+        /* Active link styling */
+        .nav-link.active {
+            background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+            color: white;
+            border: 2px solid #ffe082;
+            box-shadow: 0 4px 12px rgba(255, 107, 53, 0.5);
+        }
+        
+        /* Menu category styling */
+        .menu-category {
+            padding: 12px 18px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #ffe082;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 20px;
+            margin-bottom: 8px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 8px;
+            border-left: 4px solid #ffe082;
+            font-family: 'Caveat Brush', cursive;
+            font-size: 16px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            position: relative;
+            z-index: 1;
+        }
+        
+        .menu-category:first-child {
+            margin-top: 0;
+        }
+        
+        /* Animal emoji decorations */
+        .menu-category::after {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 20px;
+            animation: bounce 2s ease-in-out infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(-50%); }
+            50% { transform: translateY(-60%); }
+        }
+        
+        .menu-category:nth-of-type(1)::after { content: '🦁'; }
+        .menu-category:nth-of-type(2)::after { content: '🎫'; }
+        .menu-category:nth-of-type(3)::after { content: '🔍'; }
+
+        
+        /* Scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: #ff6b35;
+            border-radius: 10px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: #f7931e;
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar-header">
+        <h3>
+            <a href="adminwelcome.html" target="RightFrame" class="nav-link">
+                <i class="fa fa-paw"></i> Admin Panel
+            </a>
+        </h3>
+    </div>
+    
+    <ul class="nav-menu">
+        <div class="menu-category">Zoo</div>
+        
+        <li class="nav-item">
+            <a href="003data_tbl.php" target="RightFrame" class="nav-link">
+                <i class="fa fa-users"></i> Visitor List
+            </a>
+        </li>
+        
+        <li class="nav-item">
+            <a href="#" class="nav-link collapsed" data-toggle="submenu" data-target="#studentSubmenu">
+                <i class="fa fa-user-plus"></i> Manage Visitors
+                <i class="fa fa-chevron-down arrow"></i>
+            </a>
+            <ul class="submenu" id="studentSubmenu">
+                <li class="submenu-item">
+                    <a href="new_form_visitors.html" target="RightFrame" class="submenu-link">
+                        <i class="fa fa-plus"></i> Add New Visitor
+                    </a>
+                </li>
+                <li class="submenu-item">
+                    <a href="009editanddelete.php" target="RightFrame" class="submenu-link">
+                        <i class="fa fa-edit"></i> Update & Delete Visitor
+                    </a>
+                </li>
+            </ul>
+        </li>
+        
+        <div class="menu-category">Visitor Center</div>
+        
+        <li class="nav-item">
+            <a href="display_booking.php" target="RightFrame" class="nav-link">
+                <i class="fa fa-ticket"></i> Booking List
+            </a>
+        </li>
+        
+        <div class="menu-category">Explorer Tools</div>
+        
+        <li class="nav-item">
+            <a href="014frm_search.php" target="RightFrame" class="nav-link">
+                <i class="fa fa-search"></i> Search
+            </a>
+        </li>
+        
+    </ul>
+    
+    <div class="logout-section">
+        <a href="logout.php" target="_parent" class="btn btn-danger logout-btn">
+            <i class="fa fa-sign-out"></i> Exit Safari
+        </a>
+    </div>
+
+    <script>
+        $(document).ready(function() {
+            // Toggle submenus
+            $('[data-toggle="submenu"]').click(function(e) {
+                e.preventDefault();
+                
+                var $this = $(this);
+                var target = $this.data('target');
+                var $submenu = $(target);
+                var $arrow = $this.find('.arrow');
+                
+                // Toggle current submenu
+                $submenu.toggleClass('show');
+                $this.toggleClass('collapsed');
+                
+                // Rotate arrow
+                if ($submenu.hasClass('show')) {
+                    $arrow.css('transform', 'rotate(0deg)');
+                } else {
+                    $arrow.css('transform', 'rotate(-90deg)');
+                }
+                
+                // Close other submenus
+                $('[data-toggle="submenu"]').not($this).each(function() {
+                    var otherTarget = $(this).data('target');
+                    var $otherSubmenu = $(otherTarget);
+                    var $otherArrow = $(this).find('.arrow');
+                    
+                    if ($otherSubmenu.hasClass('show')) {
+                        $otherSubmenu.removeClass('show');
+                        $(this).addClass('collapsed');
+                        $otherArrow.css('transform', 'rotate(-90deg)');
+                    }
+                });
+            });
+            
+            // Highlight active links
+            function highlightActiveLink() {
+                $('.nav-link, .submenu-link').removeClass('active');
+                
+                var currentUrl = '';
+                try {
+                    currentUrl = window.top.RightFrame.location.href;
+                } catch (e) {
+                    console.log('Cannot access frame URL:', e);
+                    return;
+                }
+                
+                var filename = currentUrl.split('/').pop().split('?')[0];
+                
+                $('.nav-link, .submenu-link').each(function() {
+                    var linkHref = $(this).attr('href');
+                    if (linkHref && linkHref !== '#') {
+                        var linkFilename = linkHref.split('/').pop().split('?')[0];
+                        if (filename === linkFilename) {
+                            $(this).addClass('active');
+                            
+                            if ($(this).hasClass('submenu-link')) {
+                                var $parentItem = $(this).closest('.nav-item');
+                                var $toggleLink = $parentItem.find('[data-toggle="submenu"]');
+                                var target = $toggleLink.data('target');
+                                
+                                $(target).addClass('show');
+                                $toggleLink.removeClass('collapsed');
+                                $toggleLink.find('.arrow').css('transform', 'rotate(0deg)');
+                            }
+                        }
+                    }
+                });
+            }
+            
+            highlightActiveLink();
+            $('.nav-link[href!="#"], .submenu-link').click(function() {
+                setTimeout(highlightActiveLink, 100);
+            });
+            
+            $('.logout-btn').click(function(e) {
+                if (!confirm('Are you sure you want to exit the Zoo Segamat Admin page?')) {
+                    e.preventDefault();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
